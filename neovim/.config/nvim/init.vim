@@ -373,7 +373,7 @@ if isdirectory(g:justinnhli_pim_path)
 		call EditHere(l:path)
 		if a:char == 'D'
 			silent! setlocal buftype=nowrite filetype=journal nomodifiable
-		elseif a:char == 'B'
+		elseif a:char == 'B' || a:char == 'N'
 			$
 		endif
 	endfunction

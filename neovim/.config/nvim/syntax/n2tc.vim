@@ -1,7 +1,7 @@
 syntax keyword n2tKeyword struct function if else while var let put call return
 highlight link n2tKeyword Keyword
 
-syntax keyword n2tSpecial _add _sub _mul _div
+syntax keyword n2tSpecial _add _sub
 syntax keyword n2tSpecial _and _or _not
 syntax keyword n2tSpecial _eq _ne _gt _ge _lt _le
 syntax keyword n2tSpecial _get_index _set_index

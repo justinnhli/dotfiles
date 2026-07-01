@@ -2,7 +2,7 @@ syntax match n2tComment '//.*'
 syntax region n2tComment start='/\*' end='*/'
 highlight link n2tComment Comment
 
-syntax keyword n2tKeyword CHIP IN OUT PARTS
+syntax keyword n2tKeyword CHIP IN OUT INTERN PARTS
 highlight link n2tKeyword Keyword
 
 syntax match n2tFunction '[A-Z][0-9A-Za-z_]\+\ze('

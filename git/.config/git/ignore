@@ -65,6 +65,8 @@ htmlcov
 *.egg-info
 
 # TEMPORARY FILES
+.swl
+.swm
 .swn
 .swo
 .swp

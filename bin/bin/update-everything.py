@@ -153,7 +153,7 @@ def delete_orphans(path=None):
 @register()
 def delete_swap(path=None):
     # type: (Path) -> None
-    """Delete old vim swap (.*.swp) files.
+    """Delete old vim swap files.
 
     Parameters:
         path (Path): The directory to clear of orphans.
@@ -163,7 +163,7 @@ def delete_swap(path=None):
         path = Path.cwd()
     timestamp = datetime.now().timestamp()
     threshold = 60 * 60 * 24 * 14 # 14 days
-    for filepath in path.glob('**/.*.swp'):
+    for filepath in path.glob('**/.*.sw[mnop]'):
         if timestamp - filepath.stat().st_mtime > threshold:
             filepath.unlink()
             if not printed_header:

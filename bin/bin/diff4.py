@@ -10,7 +10,6 @@ from tempfile import NamedTemporaryFile
 def determine_layout(lpath, bpath, rpath, opath):
     # type: (Path, Path, Path, Path) -> list[str]
     if bpath is not None:
-        assert opath is None # not sure if this could be violated
         return 'all'
     if opath is None:
         assert bpath is None # not sure if this could be violated
@@ -72,12 +71,12 @@ def layout_all_script(lpath, bpath, rpath, opath):
     # open the left file first
     result.append(f'tabnew {lpath}')
     # if there is a base, open it to the right
-    if args.base:
+    if bpath is not None:
         result.append(f'rightbelow vertical diffsplit {bpath}')
     # open the right file to the right of that
     result.append(f'rightbelow vertical diffsplit {rpath}')
     # if there is an output file, open it at the bottom
-    if args.output:
+    if opath is not None:
         result.append(f'rightbelow diffsplit {opath}')
         result.append('execute "normal! \\<C-w>J"')
     return result

@@ -298,6 +298,18 @@ def find_conflicts(path=None):
             print(conflict)
 
 
+@register()
+def free_mac_space():
+    """Delete heavy caches.
+
+    More generally, need to check the following locations:
+    * `/Library/Application Support`
+    * `/Library/Caches`
+    """
+    run(['brew', 'cleanup', '--prune=all'], check=True)
+    run(['pip', 'cache', 'purge'], check=True)
+
+
 # personal update actions
 
 @register()

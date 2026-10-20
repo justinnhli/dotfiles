@@ -6,7 +6,7 @@ syntax keyword n2tKeyword ADD SUB
 syntax keyword n2tKeyword AND OR NOT
 syntax keyword n2tKeyword JMP JEQ JNE JGT JGE JLT JLE
 syntax keyword n2tKeyword PUSH POP CALL RET
-syntax keyword n2tKeyword HLT
+syntax keyword n2tKeyword HLT NOP
 highlight link n2tKeyword Keyword
 
 syntax region n2tMemory start='\[' end='\]' contains=n2tRegister

@@ -16,13 +16,14 @@ export XDG_STATE_HOME=$HOME/.local/state
 # other path constants
 export CODE_REPO_HOME=$HOME/repos
 export SECRETS_HOME=$HOME/.secrets
+export SYNC_HOME=$HOME/Dropbox
 
 # set up search path variables
 PATH="/usr/local/bin:/usr/local/opt/sqlite/bin:/usr/local/sbin:$PATH"
 PATH="$HOME/bin:$PATH"
 PATH="$(find "$CODE_REPO_HOME" -maxdepth 2 -type f -perm -100 -exec dirname {} ';' 2>/dev/null | sort -f | uniq | tr '\n' ':' | sed 's/:$//'):$PATH"
-PATH="$(find "$HOME/Dropbox/projects" -maxdepth 2 -type f -perm -100 -exec dirname {} ';' 2>/dev/null | sort -f | uniq | tr '\n' ':' | sed 's/:$//'):$PATH"
-export PYTHONPATH="$HOME/Dropbox/projects:$CODE_REPO_HOME"
+PATH="$(find "$SYNC_HOME/projects" -maxdepth 2 -type f -perm -100 -exec dirname {} ';' 2>/dev/null | sort -f | uniq | tr '\n' ':' | sed 's/:$//'):$PATH"
+export PYTHONPATH="$SYNC_HOME/projects:$CODE_REPO_HOME"
 
 # basic environment
 if command -v nvim >/dev/null 2>&1; then
@@ -108,7 +109,7 @@ prompt_command_fn() {
 		return
 	fi
 	if [[ "$history_id" != "$prev_history_id" ]]; then
-		echo "$history_date	$(whoami)@$(hostname)	$save_pwd	$history_command" >> ~justinnhli/Dropbox/personal/logs/shistory/"$(date -u +%Y).shistory"
+		echo "$history_date	$(whoami)@$(hostname)	$save_pwd	$history_command" >> "$SYNC_HOME/personal/logs/shistory/$(date -u +%Y).shistory"
 	fi
 	export prev_history_pwd="$PWD"
 	export prev_history_id="$history_id"
@@ -120,7 +121,7 @@ elif [ "$(whoami)" == "justinnhli" ]; then
 else
 	PS1='\u@\h \W\$ '
 fi
-if [ -d ~justinnhli/Dropbox/personal/logs ]; then
+if [ -d $SYNC_HOME/personal/logs ]; then
 	export PROMPT_COMMAND=prompt_command_fn
 fi
 unset prev_history_pwd
@@ -326,7 +327,7 @@ if [ $nvim_terminal -eq 1 ]; then
 fi
 
 # PIM related settings
-pim_path="$HOME/Dropbox/pim"
+pim_path="$SYNC_HOME/pim"
 if [ -d "$pim_path" ]; then
 	alias cdjj="cd $pim_path/journal"
 	alias cdjn="cd $pim_path/notes"

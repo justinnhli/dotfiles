@@ -361,7 +361,6 @@ if isdirectory(g:justinnhli_pim_path)
 	let g:justinnhli_pim_files['N'] = g:justinnhli_pim_path .. '/notes/' .. strftime('%Y-%m') .. '.journal'
 	let g:justinnhli_pim_files['B'] = sort(globpath(g:justinnhli_pim_path, 'notes/[0-9][0-9][0-9][0-9]*.journal', v:false, v:true))[-1]
 	let g:justinnhli_pim_files['D'] = g:justinnhli_pim_path .. '/journal/dynalist.journal'
-	let g:justinnhli_pim_files['S'] = '$HOME/Dropbox/sync.txt'
 	let g:justinnhli_pim_files['C'] = g:justinnhli_pim_path .. '/contacts/contacts.vcf'
 	let g:justinnhli_pim_files['P'] = g:justinnhli_pim_path .. '/library.bib'
 	let g:justinnhli_pim_files['T'] = g:justinnhli_pim_path .. '/journal/temp.journal'

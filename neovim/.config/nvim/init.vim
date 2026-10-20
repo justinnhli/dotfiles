@@ -17,7 +17,7 @@ let g:autocorrect_path = g:vimrc_dir_path .. '/autocorrect.vim'
 let g:spell_path = g:vimrc_dir_path .. '/spell/en.utf-8.add'
 let g:thesaurus_path = g:vimrc_dir_path .. '/thesaurus.vim'
 
-let g:justinnhli_sync_path=expand('~/Dropbox')
+let g:justinnhli_sync_path=expand('~/syncthing')
 let g:justinnhli_pim_path=g:justinnhli_sync_path .. '/pim'
 let g:justinnhli_library_path=expand('~/papers')
 let g:justinnhli_shistory_path=g:justinnhli_sync_path .. '/personal/logs/shistory/' .. strftime('%Y') .. '.shistory'

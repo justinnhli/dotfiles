@@ -16,7 +16,7 @@ export XDG_STATE_HOME=$HOME/.local/state
 # other path constants
 export CODE_REPO_HOME=$HOME/repos
 export SECRETS_HOME=$HOME/.secrets
-export SYNC_HOME=$HOME/Dropbox
+export SYNC_HOME=$HOME/syncthing
 
 # set up search path variables
 PATH="/usr/local/bin:/usr/local/opt/sqlite/bin:/usr/local/sbin:$PATH"

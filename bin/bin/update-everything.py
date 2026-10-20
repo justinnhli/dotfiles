@@ -245,7 +245,7 @@ def merge_history():
     # type: () -> None
     """Merge shell history logs."""
     print('merging shell history logs')
-    history_path = Path('~/Dropbox/personal/logs/shistory/').expanduser().resolve()
+    history_path = Path('~/syncthing/personal/logs/shistory/').expanduser().resolve()
     # collect all history
     shistory = set() # type: set[tuple[datetime, str, str, str, str]]
     years = set()
@@ -461,13 +461,14 @@ def update_everything():
     """Perform general computer maintenance."""
     desktop_path = Path('~/Desktop').expanduser().resolve()
     dropbox_path = Path('~/Dropbox').expanduser().resolve()
+    syncthing_path = Path('~/syncthing').expanduser().resolve()
     git_path = Path('~/git').expanduser().resolve()
     update_arch()
     update_brew()
     update_cabal()
     update_pip()
     merge_history()
-    for path in (desktop_path, dropbox_path, git_path):
+    for path in (desktop_path, dropbox_path, syncthing_path, git_path):
         delete_orphans(path)
         delete_swap(path)
         delete_os_metadata(path)

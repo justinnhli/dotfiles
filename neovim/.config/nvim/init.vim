@@ -17,9 +17,10 @@ let g:autocorrect_path = g:vimrc_dir_path .. '/autocorrect.vim'
 let g:spell_path = g:vimrc_dir_path .. '/spell/en.utf-8.add'
 let g:thesaurus_path = g:vimrc_dir_path .. '/thesaurus.vim'
 
-let g:justinnhli_pim_path=expand('~/Dropbox/pim')
-let g:justinnhli_scholarship_path=expand('~/Dropbox/scholarship')
+let g:justinnhli_sync_path=expand('~/Dropbox')
+let g:justinnhli_pim_path=g:justinnhli_sync_path .. '/pim'
 let g:justinnhli_library_path=expand('~/papers')
+let g:justinnhli_shistory_path=g:justinnhli_sync_path .. '/personal/logs/shistory/' .. strftime('%Y') .. '.shistory'
 
 let g:large_file_size = 1024 * 1024 * 10 " define a large file as > 10MB
 
@@ -396,7 +397,7 @@ nnoremap  <leader>VZ   :call EditHere(g:autocorrect_path)<cr>
 
 " other files {{{3
 nnoremap  <leader>B    :call EditHere('$HOME/.bashrc')<cr>
-nnoremap  <leader>H    :call EditHere('$HOME/Dropbox/personal/logs/shistory/' .. strftime('%Y') .. '.shistory')<cr>
+nnoremap  <leader>H    :call EditHere(g:justinnhli_shistory_path)<cr>
 
 " buffer spawning {{{2
 

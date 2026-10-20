@@ -2,22 +2,23 @@
 """Command line tool for viewing and maintaining a journal."""
 
 import re
-from json import load as json_read, dump as json_write
 from argparse import ArgumentParser, Namespace
 from calendar import monthrange
-from collections import namedtuple, defaultdict
+from collections import defaultdict, namedtuple
+from collections.abc import Callable, Generator, Iterator, Iterable, Sequence, Mapping
 from datetime import datetime, timedelta
 from inspect import currentframe
 from itertools import chain, groupby
+from json import load as json_read, dump as json_write
 from os import chdir as cd, chmod, environ, execvp, fork, wait
 from pathlib import Path
 from stat import S_IRUSR
 from statistics import mean, median, stdev
 from subprocess import run
-from sys import stdout, exit as sys_exit
+from sys import exit as sys_exit, stdout
 from tarfile import open as open_tar_file, TarInfo
 from tempfile import mkstemp
-from typing import Any, Optional, Union, Callable, Generator, Iterator, Iterable, Sequence, Mapping
+from typing import Any, Optional, Union
 
 FILE_EXTENSION = '.journal'
 STRING_LENGTHS = {

@@ -40,7 +40,7 @@ ethernet _first_ {
 
 read_file uptime {
     format = "Up: %content"
-    path = "~/Dropbox/status/uptime"
+    path = "~/.config/i3status/uptime"
 }
 
 volume master {

@@ -3,6 +3,7 @@ filezilla/.config/filezilla/*
 !filezilla/.config/filezilla/sitemanager.xml
 gnupg/*
 !gnupg/.gnupg/gpg-agent.conf
+i3status/.config/i3status/uptime
 jj/.config/jj/repos
 jupyter/.config/jupyter/lab/workspaces
 jupyter/.config/jupyter/migrated

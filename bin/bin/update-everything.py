@@ -359,6 +359,7 @@ def pull_git():
             continue
         print(repo_path)
         run(['git', 'pull'], cwd=repo_path, check=False)
+        run(['git', 'gc'], cwd=repo_path, check=False)
         print()
 
 
@@ -370,6 +371,7 @@ def fetch_jj():
         repo_path = repo_git_path.parent
         print(repo_path)
         run(['jj', 'git', 'fetch'], cwd=repo_path, check=False)
+        run(['jj', 'util', 'gc'], cwd=repo_path, check=False)
         print()
 
 
